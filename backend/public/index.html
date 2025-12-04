@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>LiveSync — Premium Glass Chat</title>
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app" class="glass-theme">
+    <!-- LEFT SIDEBAR -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">LS</div>
+        <div class="brand-text">
+          <div class="title">LiveSync</div>
+          <div class="subtitle">Realtime Messaging</div>
+        </div>
+      </div>
+
+      <div class="room-box">
+        <input id="roomInput" placeholder="Room (e.g. global)" class="inp" />
+        <button id="joinRoomBtn" class="btn primary">Join Room</button>
+      </div>
+
+      <div class="profile-short glass-card">
+        <div class="avatar-sm" id="profileAvatar">G</div>
+        <div class="profile-info">
+          <div id="profileName">Guest</div>
+          <div id="profileStatus" class="muted">Not joined</div>
+        </div>
+      </div>
+
+      <h4 class="section-title">Online</h4>
+      <ul id="usersList" class="users-list"></ul>
+
+      <div class="sidebar-footer muted">Built for internship — Premium Glass UI</div>
+    </aside>
+
+    <!-- MAIN -->
+    <main class="main">
+      <header class="topbar glass-card">
+        <div class="room-meta">
+          <h2 id="roomName">not joined</h2>
+          <div id="roomSub" class="muted">Join or create a room to start chatting</div>
+        </div>
+        <div class="top-actions">
+          <button id="openProfile" class="btn ghost">Profile</button>
+          <button id="clearChat" class="btn ghost">Clear</button>
+        </div>
+      </header>
+
+      <section id="messages" class="messages-area" aria-live="polite"></section>
+
+      <div id="typingIndicator" class="typing muted"></div>
+
+      <footer class="composer glass-card">
+        <input id="username" class="inp name-field" placeholder="Your display name" />
+        <div class="message-controls">
+          <button id="emojiBtn" class="icon-btn">😊</button>
+          <input id="messageInput" class="inp message-field" placeholder="Type a message" />
+          <button id="attachBtn" class="icon-btn">📎</button>
+          <button id="sendBtn" class="btn primary">Send</button>
+        </div>
+        <div id="emojiPicker" class="emoji-picker hidden">
+          <span class="emoji">😀</span><span class="emoji">😁</span><span class="emoji">😂</span>
+          <span class="emoji">😎</span><span class="emoji">😍</span><span class="emoji">😅</span>
+          <span class="emoji">👍</span><span class="emoji">🎉</span><span class="emoji">🔥</span>
+        </div>
+      </footer>
+    </main>
+
+    <!-- RIGHT PANEL (Profile) -->
+    <aside id="rightPanel" class="right-panel hidden glass-card" aria-hidden="true">
+      <div class="panel-header">
+        <h3>Profile</h3>
+        <button id="closeProfile" class="icon-btn">×</button>
+      </div>
+
+      <div class="panel-body">
+        <label>Display name</label>
+        <input id="profileNameInput" class="inp" placeholder="Name" />
+        <label>Avatar color</label>
+        <input id="profileColor" type="color" value="#6e42f5" />
+        <label>Bio</label>
+        <textarea id="profileBio" class="inp" placeholder="Short bio (optional)"></textarea>
+        <button id="saveProfile" class="btn primary">Save</button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Socket.IO client -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="client.js"></script>
+</body>
+</html>
